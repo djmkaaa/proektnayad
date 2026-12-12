@@ -12,6 +12,49 @@ struct SessionResult {
     vector<int> buyers; 
     int revenue = 0;   
 };
+
+// Прототипы функций.
+SessionResult sellTickets(const vector<int>& budgets, int price);
+bool check(bool condition, const char* description);
+bool runTests();
+void runExperiments();
+
+int main() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+#endif
+    cout << "Исследование выручки кинотеатра\n"
+         << "Моделирование продаж и исследование выручки\n\n";
+    cout << "Проверка программы:\n";
+    if (!runTests()) {
+        cout << "\nОбнаружены ошибки в работе программы.\n";
+        return 1;
+    }
+    cout << "\nВсе проверки пройдены.\n";
+    vector<int> budgets = {200, 350, 500, 250, 600, 300};
+    int price = 300;
+    SessionResult result = sellTickets(budgets, price);
+    cout << "\nПример одного сеанса\n"
+         << "Вместимость зала: " << CAPACITY << '\n'
+         << "Количество потенциальных покупателей: "
+         << budgets.size() << '\n'
+         << "Цена билета: " << price << " руб.\n";
+    cout << "Бюджеты зрителей: ";
+
+    for (int budget : budgets) {
+        cout << budget << ' ';
+    }
+    cout << "\nПродано билетов: " << result.buyers.size()
+         << "\nВыручка: " << result.revenue << " руб.\n"
+         << "Свободных мест: "
+         << CAPACITY - static_cast<int>(result.buyers.size())
+         << '\n';
+
+    runExperiments();
+    return 0;
+}
+
+// Реализация функций.
 SessionResult sellTickets(const vector<int>& budgets, int price) {
     SessionResult result;
     for (int i = 0; i < static_cast<int>(budgets.size()); ++i) {
@@ -141,38 +184,4 @@ void runExperiments() {
                  << prices[best] << " руб.\n";
         }
     }
-}
-int main() {
-#ifdef _WIN32
-    SetConsoleOutputCP(CP_UTF8);
-#endif
-    cout << "Исследование выручки кинотеатра\n"
-         << "Модель продажи билетов. Добавлены эксперименты\n\n";
-    cout << "Проверка программы:\n";
-    if (!runTests()) {
-        cout << "\nОбнаружены ошибки в работе программы.\n";
-        return 1;
-    }
-    cout << "\nВсе проверки пройдены.\n";
-    vector<int> budgets = {200, 350, 500, 250, 600, 300};
-    int price = 300;
-    SessionResult result = sellTickets(budgets, price);
-    cout << "\nПример одного сеанса\n"
-         << "Вместимость зала: " << CAPACITY << '\n'
-         << "Количество потенциальных покупателей: "
-         << budgets.size() << '\n'
-         << "Цена билета: " << price << " руб.\n";
-    cout << "Бюджеты зрителей: ";
-
-    for (int budget : budgets) {
-        cout << budget << ' ';
-    }
-    cout << "\nПродано билетов: " << result.buyers.size()
-         << "\nВыручка: " << result.revenue << " руб.\n"
-         << "Свободных мест: "
-         << CAPACITY - static_cast<int>(result.buyers.size())
-         << '\n';
-
-        runExperiments();
-    return 0;
 }
